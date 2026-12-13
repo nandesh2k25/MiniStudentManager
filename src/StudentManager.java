@@ -1,20 +1,23 @@
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Collections;
 
 public class StudentManager
 {
-	private List<Student> students;
+	private final List<Student> students = new ArrayList<>();
 	private int nextId = 1;
-
-	StudentManager()
-	{
-		this.students = new ArrayList<>();
-	}
 
 	public Student registerStudent(String name)
 	{
-		Student s = new Student(nextId, name);
-		this.students.add(s);
+		if(name == null || name.isBlank())
+		{
+			throw new IllegalArgumentException(
+				"Student name cannot be empty."
+			);
+		}
+
+		Student s = new Student(nextId, name.trim());
+		students.add(s);
 		nextId++;
 
 		return s;
@@ -22,6 +25,19 @@ public class StudentManager
 
 	public List<Student> getAllStudents()
 	{
-		return this.students;
+		return Collections.unmodifiableList(new ArrayList<>(students));
+	}
+
+	public Student findStudentById(int id)
+	{
+		for(Student student: students)
+		{
+			if(student.getId() == id)
+			{
+				return student;
+			}
+		}
+		
+		return null;
 	}
 }
